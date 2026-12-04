@@ -2,6 +2,10 @@
 
 A local-first Chrome extension for collecting technical vocabulary and practicing recall with spaced repetition. Save terms while reading, add your own definitions and examples, then review them when they are due.
 
+![VocaBloom review screen](screenshots/review.png)
+
+*Review screen shown with illustrative sample vocabulary.*
+
 [Download the latest ready-to-load extension](https://github.com/cosmiccoder200x-sys/vocabloom/raw/refs/heads/main/downloads/VocaBloom-Chrome.zip) · [Report a bug](https://github.com/cosmiccoder200x-sys/vocabloom/issues)
 
 ## Features
@@ -66,4 +70,4 @@ Before opening a pull request, run `npm test` and `npm run build`.
 
 ## License
 
-No license has been declared yet. Until a license is added, reuse and redistribution permissions are not specified.
+VocaBloom is released under the MIT License. See [LICENSE](LICENSE) for details.
