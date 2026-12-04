@@ -2,6 +2,10 @@
 
 Keep a personal glossary of technical terms and practice explaining them from memory. VocaBloom runs entirely in Chrome.
 
+## Install in Chrome
+
+[Download VocaBloom-Chrome.zip](https://github.com/cosmiccoder200x-sys/vocabloom/raw/refs/heads/main/downloads/VocaBloom-Chrome.zip), extract it, then open `chrome://extensions`. Enable **Developer mode**, choose **Load unpacked**, and select the extracted folder containing `manifest.json`. The GitHub source download requires the build steps below.
+
 ## Install from source
 
 Use Node.js 24 LTS, npm and desktop Chrome 116 or later. From the repository root run:
