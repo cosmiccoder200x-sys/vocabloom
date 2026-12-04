@@ -16,6 +16,12 @@ import {
 } from "./domain";
 import { mutate, type Intent } from "./repo";
 type Page = "home" | "review" | "library" | "settings" | "editor";
+const navPaths = {
+  home: "M3 10l9-7 9 7v10h-6v-7H9v7H3z",
+  review: "M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1zm0 0v14",
+  library: "M3 4h4v16H3zM10 4h4v16h-4zM16 5l4-1 4 15-4 1z",
+  settings: "M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zM13 14h4v6h-4z",
+};
 function download(name: string, data: string, type: string) {
   const url = URL.createObjectURL(new Blob([data], { type }));
   const a = document.createElement("a");
@@ -156,6 +162,18 @@ function Panel() {
             aria-current={page === p ? "page" : undefined}
             onClick={() => nav(p)}
           >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d={navPaths[p]} />
+            </svg>
             {p[0].toUpperCase() + p.slice(1)}
           </button>
         ))}
@@ -215,12 +233,17 @@ function Panel() {
             <>
               <h1>Recall practice</h1>
               {current ? (
-                <section className="hero">
+                <div className="review">
                   <small>
                     {due.length} due · Box {current.box}
                   </small>
-                  <h2>{current.term}</h2>
-                  <p>How would you explain this term?</p>
+                  <section className="term-card">
+                    <span className="caption">Term</span>
+                    <h2>{current.term}</h2>
+                    {revealed !== current.id && (
+                      <p>How would you explain this term?</p>
+                    )}
+                  </section>
                   {revealed !== current.id ? (
                     <button
                       className="primary"
@@ -230,14 +253,23 @@ function Panel() {
                     </button>
                   ) : (
                     <>
-                      <h3>Definition</h3>
-                      <p>{current.definition || "No definition saved."}</p>
-                      {[current.example, current.personalExplanation]
-                        .filter(Boolean)
-                        .map((s, i) => (
-                          <p key={i}>{s}</p>
-                        ))}
-                      <div className="actions">
+                      <section className="answer-card">
+                        <h3 className="caption">Answer</h3>
+                        <p>{current.definition || "No definition saved."}</p>
+                        {current.example && (
+                          <>
+                            <h3 className="caption">Example</h3>
+                            <p>{current.example}</p>
+                          </>
+                        )}
+                        {current.personalExplanation && (
+                          <>
+                            <h3 className="caption">In my own words</h3>
+                            <p>{current.personalExplanation}</p>
+                          </>
+                        )}
+                      </section>
+                      <div className="ratings">
                         {(["Again", "Good", "Easy"] as const).map((r) => (
                           <button
                             key={r}
@@ -250,7 +282,7 @@ function Panel() {
                       </div>
                     </>
                   )}
-                </section>
+                </div>
               ) : (
                 <section>
                   <h2>All caught up</h2>
@@ -293,7 +325,11 @@ function Panel() {
                 ).map(([value, set, options, label]) => (
                   <label key={label}>
                     {label}
-                    <select aria-label={label} value={value} onChange={(e) => set(e.target.value)}>
+                    <select
+                      aria-label={label}
+                      value={value}
+                      onChange={(e) => set(e.target.value)}
+                    >
                       <option value="">All</option>
                       {options.map((o) => (
                         <option key={o}>{o}</option>

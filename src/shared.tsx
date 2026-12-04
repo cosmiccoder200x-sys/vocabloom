@@ -5,9 +5,21 @@ import "./style.css";
 export function Brand() {
   return (
     <header>
-      <span className="mark" aria-hidden="true">
-        ✳
-      </span>{" "}
+      <svg
+        width="30"
+        height="30"
+        viewBox="0 0 32 32"
+        aria-hidden="true"
+        className="mark"
+      >
+        <path fill="currentColor" d="m2 10 14-7 14 7-14 7z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          d="m3 16 13 6.5L29 16M3 22l13 6.5L29 22"
+        />
+      </svg>
       VocaBloom
     </header>
   );
