@@ -1,0 +1,30 @@
+{
+  "name": "vocabloom",
+  "version": "1.0.0",
+  "description": "A privacy-first Chrome extension for collecting and practicing technical vocabulary.",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "build": "tsc --noEmit && vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cosmiccoder200x-sys/vocabloom.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/cosmiccoder200x-sys/vocabloom/issues"
+  },
+  "homepage": "https://github.com/cosmiccoder200x-sys/vocabloom#readme",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "private": true
+}

@@ -1,36 +1,34 @@
 # VocaBloom
 
-A privacy-first Chrome extension for collecting and practicing technical vocabulary.
+Keep a personal glossary of technical terms and practice explaining them from memory. VocaBloom runs entirely in Chrome.
 
-VocaBloom is designed for a CS student who reads documentation, studies data science, builds software, and wants to explain technical ideas clearly in interviews and team discussions.
+## Install from source
 
-## What it will do
+Use Node.js 24 LTS, npm and desktop Chrome 116 or later. From the repository root run:
 
-- Save a selected term from a webpage with its source URL and optional surrounding context.
-- Let you add or edit a definition, example, domain, and difficulty level.
-- Review saved terms with short recall cards and a simple spaced-repetition schedule.
-- Search, filter, export, and import your personal vocabulary library.
-- Keep your library in Chrome local storage by default; no account or remote service is required.
+```sh
+npm ci
+npm test
+npm run build
+```
 
-## Project status
+Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the generated **dist** directory. Pin VocaBloom for quick access. After changing source, rebuild and click **Reload** on the extension.
 
-Planning and build prompt are ready. The extension implementation has not started yet.
+## Use it
 
-- [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
-- [Build prompt](prompts/BUILD_PROMPT.md)
+1. Highlight a term on a webpage and right-click **Save selection to VocaBloom**. The side panel opens an editable draft with the selected text, URL, capture time and title when available. Enter your definition and save. The popup also accepts a typed term.
+2. Open **Library** to search words, definitions, examples, explanations and tags. Combine domain, difficulty, due and favorite filters. Open **Edit** for the full record, including editable source and schedule metadata. Deletion asks for confirmation.
+3. Open **Review**, recall the term, then choose **Show answer**. Again retries in ten minutes. Good moves one box and Easy moves two, capped at five. Destination intervals are 1, 3, 7, 14 and 30 days. New cards start due immediately.
+4. **Settings** offers dark/light themes, an optional labeled sample, CSV export and a versioned JSON backup. Import validates the entire backup before asking to replace all cards. Use JSON for restoration. CSV is for reading in a spreadsheet.
 
-## Planned stack
+## Permissions and privacy
 
-Chrome Extension Manifest V3, TypeScript, Vite, React, and Chrome extension storage APIs. The MVP will avoid broad website access and remote AI/API dependencies.
+| Permission | Purpose |
+| --- | --- |
+| storage | Store cards and theme locally. A temporary session entry passes an explicit capture to the panel. |
+| contextMenus | Offer a command only when text is selected. |
+| sidePanel | Open the editor, library or review from a user gesture. |
 
-## Local development
+There are no host permissions, content scripts, accounts, analytics or server calls. Page titles may be unavailable under the minimal permissions. Selected text is displayed as plain text. Source URLs may contain private information and are included in exported files. Removing the extension also removes local data. Export JSON first if you want to keep it.
 
-The setup and unpacked-extension instructions will be added with the first implementation.
-
-## Privacy
-
-VocaBloom should only capture a term when you explicitly select it and choose **Save to VocaBloom**. It should not read whole pages, upload browsing history, or send vocabulary data to a server in the MVP.
-
-## License
-
-To be selected before the first code release.
+See [implementation and architecture](docs/IMPLEMENTATION_PLAN.md).
