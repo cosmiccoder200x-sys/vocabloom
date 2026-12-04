@@ -32,6 +32,7 @@ function download(name: string, data: string, type: string) {
 }
 function Panel() {
   const { list, error, due } = useLibrary(),
+    [autoDelete, setAutoDelete] = useState(false),
     [page, go] = useState<Page>("home"),
     [draft, setDraft] = useState(() => newCard()),
     [original, setOriginal] = useState<Card>(),
@@ -55,6 +56,21 @@ function Panel() {
     setSession((n) => n + 1);
     nav("editor");
   }
+  useEffect(() => {
+    void chrome.storage.local
+      .get("autoDeleteAfter30Days")
+      .then((data) => setAutoDelete(data.autoDeleteAfter30Days === true));
+    const changed = (
+      changes: Record<string, chrome.storage.StorageChange>,
+      area: string,
+    ) => {
+      if (area === "local" && changes.autoDeleteAfter30Days) {
+        setAutoDelete(changes.autoDeleteAfter30Days.newValue === true);
+      }
+    };
+    chrome.storage.onChanged.addListener(changed);
+    return () => chrome.storage.onChanged.removeListener(changed);
+  }, []);
   useEffect(() => {
     let alive = true,
       key = "",
@@ -437,6 +453,44 @@ function Panel() {
                     </button>
                   ))}
                 </div>
+              </section>
+              <section>
+                <h2>Automatic cleanup</h2>
+                <p>
+                  When enabled, VocaBloom permanently deletes cards 30 days
+                  after they were created. Cleanup runs when the extension
+                  starts and once a day. Export a JSON backup first if you may
+                  want to keep older cards.
+                </p>
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={autoDelete}
+                    disabled={busy}
+                    onChange={(event) => {
+                      const enabled = event.target.checked;
+                      if (
+                        enabled &&
+                        !confirm(
+                          "Cards older than 30 days will be permanently deleted. Export a backup first if you want to keep them. Enable automatic cleanup?",
+                        )
+                      ) {
+                        event.target.checked = false;
+                        return;
+                      }
+                      void run(
+                        () =>
+                          chrome.storage.local.set({
+                            autoDeleteAfter30Days: enabled,
+                          }),
+                        enabled
+                          ? "Automatic cleanup enabled."
+                          : "Automatic cleanup disabled.",
+                      );
+                    }}
+                  />
+                  Automatically delete cards after 30 days
+                </label>
               </section>
               <section>
                 <h2>Backups</h2>

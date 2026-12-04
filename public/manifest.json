@@ -4,11 +4,7 @@
   "name": "VocaBloom",
   "description": "Save technical terms and practice explaining them from memory.",
   "version": "1.0.0",
-  "permissions": [
-    "storage",
-    "contextMenus",
-    "sidePanel"
-  ],
+  "permissions": ["storage", "contextMenus", "sidePanel", "alarms"],
   "background": {
     "service_worker": "worker.js",
     "type": "module"

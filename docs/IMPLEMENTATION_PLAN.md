@@ -19,3 +19,5 @@ The toolbar popup offers typed capture and shortcuts. The service worker registe
 - Cards start in box 1 due immediately. Reviews use elapsed UTC milliseconds. Reviewed today counts distinct cards whose last review falls on the local calendar day.
 - Stable IDs are generated automatically. An explicit metadata edit can change an ID subject to uniqueness checks. Editing a stale card requires reopening the current record.
 - Sample data is opt-in. Definitions on normal captures start blank. Chrome Web Store publication is outside this build.
+
+- Optional 30-day cleanup defaults off. When enabled, a Chrome alarm checks cards daily and on extension startup, using creation timestamps. Disabling the setting clears the alarm.
