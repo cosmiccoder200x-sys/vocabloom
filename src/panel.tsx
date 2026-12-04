@@ -10,6 +10,7 @@ import {
   newCard,
   normalize,
   restore,
+  reviewInterval,
   schedule,
   type Card,
   type Rating,
@@ -22,6 +23,14 @@ const navPaths = {
   library: "M3 4h4v16H3zM10 4h4v16h-4zM16 5l4-1 4 15-4 1z",
   settings: "M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zM13 14h4v6h-4z",
 };
+function formatInterval(milliseconds: number) {
+  if (milliseconds < 60 * 60 * 1000) {
+    const minutes = Math.round(milliseconds / (60 * 1000));
+    return minutes + " min";
+  }
+  const days = Math.round(milliseconds / (24 * 60 * 60 * 1000));
+  return days + (days === 1 ? " day" : " days");
+}
 function download(name: string, data: string, type: string) {
   const url = URL.createObjectURL(new Blob([data], { type }));
   const a = document.createElement("a");
@@ -292,7 +301,10 @@ function Panel() {
                             disabled={busy}
                             onClick={() => rate(r)}
                           >
-                            {r}
+                            <span>{r}</span>
+                            <small>
+                              {formatInterval(reviewInterval(current.box, r))}
+                            </small>
                           </button>
                         ))}
                       </div>

@@ -1,14 +1,29 @@
 # VocaBloom
 
-Keep a personal glossary of technical terms and practice explaining them from memory. VocaBloom runs entirely in Chrome.
+A local-first Chrome extension for collecting technical vocabulary and practicing recall with spaced repetition. Save terms while reading, add your own definitions and examples, then review them when they are due.
+
+[Download the latest ready-to-load extension](https://github.com/cosmiccoder200x-sys/vocabloom/raw/refs/heads/main/downloads/VocaBloom-Chrome.zip) · [Report a bug](https://github.com/cosmiccoder200x-sys/vocabloom/issues)
+
+## Features
+
+- Save selected text from a webpage using the right-click menu. VocaBloom captures the selected text, available tab title and URL, and capture time.
+- Add and edit cards with definitions, examples, personal explanations, tags, difficulty, favorites, source details, and review state.
+- Practice due cards one at a time. The answer stays hidden until you reveal it. Rating buttons preview the exact next interval.
+- Search across terms and notes, and filter by domain, difficulty, due status, and favorites.
+- Export a readable CSV or a versioned JSON backup. Import validates the backup before replacing the current library.
+- Optionally enable automatic deletion of cards 30 days after creation. This is off by default and can permanently remove cards. Cleanup runs at extension startup and daily while Chrome is available.
+- Use dark or light appearance. Sample data is optional and clearly labeled.
 
 ## Install in Chrome
 
-[Download VocaBloom-Chrome.zip](https://github.com/cosmiccoder200x-sys/vocabloom/raw/refs/heads/main/downloads/VocaBloom-Chrome.zip), extract it, then open `chrome://extensions`. Enable **Developer mode**, choose **Load unpacked**, and select the extracted folder containing `manifest.json`. The GitHub source download requires the build steps below.
+1. Download and extract [VocaBloom-Chrome.zip](https://github.com/cosmiccoder200x-sys/vocabloom/raw/refs/heads/main/downloads/VocaBloom-Chrome.zip).
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Select **Load unpacked** and choose the extracted folder containing `manifest.json`.
+4. Pin VocaBloom from Chrome’s extensions menu to open the popup easily.
 
-## Install from source
+## Build from source
 
-Use Node.js 24 LTS, npm and desktop Chrome 116 or later. From the repository root run:
+Requirements are Node.js 24, npm, and desktop Chrome 116 or later.
 
 ```sh
 npm ci
@@ -16,24 +31,39 @@ npm test
 npm run build
 ```
 
-Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the generated **dist** directory. Pin VocaBloom for quick access. After changing source, rebuild and click **Reload** on the extension.
+In `chrome://extensions`, choose **Load unpacked** and select `dist/`. After source changes, rebuild and click **Reload** for VocaBloom.
 
-## Use it
+## Spaced repetition
 
-1. Highlight a term on a webpage and right-click **Save selection to VocaBloom**. The side panel opens an editable draft with the selected text, URL, capture time and title when available. Enter your definition and save. The popup also accepts a typed term.
-2. Open **Library** to search words, definitions, examples, explanations and tags. Combine domain, difficulty, due and favorite filters. Open **Edit** for the full record, including editable source and schedule metadata. Deletion asks for confirmation.
-3. Open **Review**, recall the term, then choose **Show answer**. Again retries in ten minutes. Good moves one box and Easy moves two, capped at five. Destination intervals are 1, 3, 7, 14 and 30 days. New cards start due immediately.
-4. **Settings** offers dark/light themes, optional automatic deletion of cards 30 days after creation, an optional labeled sample, CSV export and a versioned JSON backup. Automatic cleanup is off by default. When enabled, cleanup runs on extension startup and daily. Import validates the entire backup before asking to replace all cards. Use JSON for restoration. CSV is for reading in a spreadsheet.
+New cards are due immediately. Before revealing the answer, try to explain the term in your own words, aloud if helpful. Rate what you recalled. The interval shown under each rating is the next scheduled review.
 
-## Permissions and privacy
+| Rating | Scheduling behavior                      |
+| ------ | ---------------------------------------- |
+| Again  | Return to box 1 and retry in 10 minutes. |
+| Good   | Advance one box, up to box 5.            |
+| Easy   | Advance two boxes, up to box 5.          |
 
-| Permission | Purpose |
-| --- | --- |
-| storage | Store cards and theme locally. A temporary session entry passes an explicit capture to the panel. |
-| contextMenus | Offer a command only when text is selected. |
-| sidePanel | Open the editor, library or review from a user gesture. |
-| alarms | Run optional 30-day cleanup on a daily schedule. |
+Boxes 1–5 use intervals of 1, 3, 7, 14, and 30 days. After the answer is revealed, the rating controls show the interval based on the card’s current box.
 
-There are no host permissions, content scripts, accounts, analytics or server calls. Page titles may be unavailable under the minimal permissions. Selected text is displayed as plain text. Source URLs may contain private information and are included in exported files. Removing the extension also removes local data. Export JSON first if you want to keep it.
+## Data and privacy
 
-See [implementation and architecture](docs/IMPLEMENTATION_PLAN.md).
+Vocabulary and settings are stored in Chrome local storage. The extension does not have host permissions or content scripts and does not send data to a server. It does not scan pages, browsing history, or clipboard. Capturing happens only after selecting text and invoking the context menu. Selected text is shown as text.
+
+| Permission     | Why it is used                                                    |
+| -------------- | ----------------------------------------------------------------- |
+| `storage`      | Save vocabulary, settings, and temporary capture handoff locally. |
+| `contextMenus` | Show the selection capture action.                                |
+| `sidePanel`    | Open the editor, library, and review panel.                       |
+| `alarms`       | Run the optional daily cleanup for cards older than 30 days.      |
+
+Source URLs can include private information and are included in exports. Turning on automatic cleanup permanently deletes expired cards. Keep a JSON backup if you want to preserve them. Removing the extension may remove locally stored data.
+
+## Contributing
+
+Bug reports and focused pull requests are welcome. Include Chrome and operating system versions, steps to reproduce, and expected behavior. Do not include private vocabulary exports or browsing URLs in public issues.
+
+Before opening a pull request, run `npm test` and `npm run build`.
+
+## License
+
+No license has been declared yet. Until a license is added, reuse and redistribution permissions are not specified.

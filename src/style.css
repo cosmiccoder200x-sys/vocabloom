@@ -272,9 +272,18 @@ small,
   gap: 6px;
 }
 .ratings button {
-  padding-inline: 3px;
-  min-height: 40px;
+  padding: 6px 3px;
+  min-height: 52px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  line-height: 1.25;
 }
+.ratings button small {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
 .popup .primary,
 .review > .primary {
   width: 100%;

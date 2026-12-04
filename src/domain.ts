@@ -24,15 +24,18 @@ export type Card = ReturnType<typeof newCard>;
 export const normalize = (s: string) => s.trim().toLowerCase();
 export const duplicate = (cards: Card[], term: string, id?: string) =>
   cards.find((c) => c.id !== id && normalize(c.term) === normalize(term));
+export function reviewInterval(box: number, rating: Rating): number {
+  const next =
+    rating === "Again" ? 1 : Math.min(5, box + (rating === "Easy" ? 2 : 1));
+  return rating === "Again" ? 600000 : [1, 3, 7, 14, 30][next - 1] * 86400000;
+}
 export function schedule(box: number, rating: Rating, now: number) {
   const next =
     rating === "Again" ? 1 : Math.min(5, box + (rating === "Easy" ? 2 : 1));
-  const delay =
-    rating === "Again" ? 600000 : [1, 3, 7, 14, 30][next - 1] * 86400000;
   return {
     box: next,
     lastReviewed: new Date(now).toISOString(),
-    dueAt: new Date(now + delay).toISOString(),
+    dueAt: new Date(now + reviewInterval(box, rating)).toISOString(),
   };
 }
 function instant(v: unknown) {

@@ -9,6 +9,7 @@ test("selection menu forwards only explicit capture metadata", async () => {
   const chrome = {
     runtime: {
       onInstalled: { addListener: (cb: typeof installed) => (installed = cb) },
+      onStartup: { addListener: () => {} },
     },
     contextMenus: {
       removeAll: (cb: () => void) => cb(),
@@ -25,10 +26,17 @@ test("selection menu forwards only explicit capture metadata", async () => {
         },
       },
       storage: {
+        local: { get: async () => ({ autoDeleteAfter30Days: false }) },
         session: {
           set: (data: Record<string, unknown>) =>
             call.push(Object.values(data)[0]),
         },
+        onChanged: { addListener: () => {} },
+      },
+      alarms: {
+        clear: async () => true,
+        create: () => {},
+        onAlarm: { addListener: () => {} },
       },
     },
   });
